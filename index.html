@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 업무</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>내 업무</h1>
+      <p id="summary" aria-live="polite"></p>
+    </header>
+
+    <p id="notice" role="alert" hidden></p>
+    <noscript><p>이 앱을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+    <form id="add-form" class="task-form panel" aria-label="업무 등록">
+      <label class="wide">업무명
+        <input type="text" name="title" maxlength="100" required autocomplete="off" placeholder="예: 주간 보고서 작성">
+      </label>
+      <label>우선순위
+        <select name="priority">
+          <option value="high">높음</option>
+          <option value="medium" selected>보통</option>
+          <option value="low">낮음</option>
+        </select>
+      </label>
+      <label>마감일 (선택)
+        <input type="date" name="dueDate" max="9999-12-31">
+      </label>
+      <label class="wide">메모 (선택)
+        <textarea name="memo" rows="2" maxlength="1000"></textarea>
+      </label>
+      <div class="actions wide">
+        <button type="submit" class="primary">업무 등록</button>
+      </div>
+    </form>
+
+    <section aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading" tabindex="-1">업무 목록</h2>
+        <div id="filters" role="group" aria-label="상태별 보기">
+          <button type="button" data-filter="all" aria-pressed="true">전체 <span></span></button>
+          <button type="button" data-filter="active" aria-pressed="false">진행 중 <span></span></button>
+          <button type="button" data-filter="completed" aria-pressed="false">완료 <span></span></button>
+        </div>
+      </div>
+      <ul id="task-list" role="list"></ul>
+      <p id="empty" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <h2 id="edit-heading">업무 수정</h2>
+    <form id="edit-form" class="task-form">
+      <label class="wide">업무명
+        <input type="text" name="title" maxlength="100" required autocomplete="off">
+      </label>
+      <label>우선순위
+        <select name="priority">
+          <option value="high">높음</option>
+          <option value="medium">보통</option>
+          <option value="low">낮음</option>
+        </select>
+      </label>
+      <label>마감일 (선택)
+        <input type="date" name="dueDate" max="9999-12-31">
+      </label>
+      <label class="wide">메모 (선택)
+        <textarea name="memo" rows="4" maxlength="1000"></textarea>
+      </label>
+      <div class="actions wide">
+        <button type="button" id="cancel-edit">취소</button>
+        <button type="submit" class="primary">변경 저장</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
